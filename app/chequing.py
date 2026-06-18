@@ -13,8 +13,8 @@ PAT_MONTH_SHORT = r"jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec"
 PAT_MONTH_LONG = r"january|february|march|april|may|june|july|august|september|october|november|december"
 PAT_DAY = r"\d{1,2}"
 PAT_YEAR = r"\d{4}"
-PAT_DATE_SHORT = rf"{PAT_DAY} (?:{PAT_MONTH_SHORT})"
-PAT_DATE_LONG = rf"((?:{PAT_MONTH_LONG})) ({PAT_DAY})(?:, )?({PAT_YEAR})?"
+PAT_DATE_SHORT = rf"{PAT_DAY}\s+(?:{PAT_MONTH_SHORT})"
+PAT_DATE_LONG = rf"((?:{PAT_MONTH_LONG}))\s+({PAT_DAY})(?:,\s+)?({PAT_YEAR})?"
 PAT_AMOUNT = r"-?\$?[\d,]+\.\d{2}"
 
 
@@ -133,7 +133,7 @@ def extract_description(soup: BeautifulSoup) -> Optional[str]:
 def extract_withdrawal_amount(soup: BeautifulSoup) -> Optional[float]:
     padding = extract_left_padding(soup)
 
-    if 320 < padding < 390 and re.match(rf"^{PAT_AMOUNT}$", soup.text, re.IGNORECASE):
+    if 300 < padding < 390 and re.match(rf"^{PAT_AMOUNT}$", soup.text, re.IGNORECASE):
         return parse_currency(soup.text)
 
     return None
